@@ -1,0 +1,67 @@
+// =========================================
+// Переменные (Variables)
+// =========================================
+
+// Цвета
+$color-text: #1a1a1a;
+$color-bg: #f8f9fa;
+
+// Типографика
+$font-family-base:
+  system-ui,
+  -apple-system,
+  BlinkMacSystemFont,
+  'Segoe UI',
+  Roboto,
+  sans-serif;
+$line-height-base: 1.5;
+$font-weight-base: 400;
+
+// Layout / Размеры
+$min-width-body: 320px;
+
+// =========================================
+// Миксины (Mixins)
+// =========================================
+
+// Миксин для кроссбраузерного сглаживания шрифтов
+@mixin font-smoothing {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+// =========================================
+// Глобальные стили
+// =========================================
+
+:root {
+  font-family: $font-family-base;
+  line-height: $line-height-base;
+  font-weight: $font-weight-base;
+  color: $color-text;
+  background-color: $color-bg;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+
+  @include font-smoothing;
+}
+
+// Сброс box-sizing
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+// Базовые стили body
+body {
+  margin: 0;
+  min-width: $min-width-body;
+  min-height: 100vh;
+}
+
+// Контейнер приложения
+#app {
+  width: 100%;
+}
